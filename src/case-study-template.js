@@ -40,6 +40,46 @@ function renderChapters(project) {
   `).join('')
 }
 
+function renderPublication(project) {
+  const pub = project.publication
+  if (!pub) return ''
+  return `
+    <section class="max-w-[1600px] mx-auto mt-28">
+      <div class="rounded-[40px] border border-white/80 glass p-7 md:p-10">
+        <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-[#3082BE] mb-5">Published research</p>
+            <h2 class="text-3xl md:text-4xl font-bold leading-[1.05] tracking-[-0.04em]">${pub.title}</h2>
+            <p class="mt-5 text-slate-600">${pub.journal}</p>
+            <p class="mt-1 text-sm text-slate-500">${pub.details}</p>
+          </div>
+
+          <div>
+            <div class="space-y-5 text-lg text-slate-500 leading-relaxed">
+              ${pub.summary.map(p => `<p>${p}</p>`).join('')}
+            </div>
+            <p class="mt-6 text-sm text-slate-500"><span class="text-[#0b1530] font-semibold">Authors:</span> ${pub.authors}</p>
+            <p class="mt-1 text-sm text-slate-500"><span class="text-[#0b1530] font-semibold">DOI:</span> <a href="https://doi.org/${pub.doi}" target="_blank" rel="noopener noreferrer" class="text-[#3082BE] hover:underline">${pub.doi}</a></p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 rounded-full bg-[#0b1530] text-white px-6 py-3 text-sm font-semibold hover:bg-[#3082BE] hover:text-white transition">
+                Read the paper
+                <span class="inline-flex transition-transform group-hover:translate-x-1">${arrow('up-right')}</span>
+              </a>
+              ${pub.pdf ? `
+                <a href="${pub.pdf}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 rounded-full glass border border-white/80 px-6 py-3 text-sm font-semibold hover:border-[#3082BE]/40 transition">
+                  Paper PDF
+                  <span class="inline-flex transition-transform group-hover:translate-y-0.5">${arrow('down')}</span>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `
+}
+
 function renderSections(project) {
   if (!project.sections || !project.sections.length) return ''
   return `
@@ -198,6 +238,13 @@ export function renderCaseStudy(project) {
                     </a>
                   ` : ''}
 
+                  ${project.publication ? `
+                    <a href="${project.publication.url}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 rounded-full glass border border-white/80 px-6 py-3 text-sm font-semibold hover:border-[#3082BE]/40 transition">
+                      Read the published paper
+                      <span class="inline-flex transition-transform group-hover:translate-x-1">${arrow('up-right')}</span>
+                    </a>
+                  ` : ''}
+
                   <a href="/work.html" class="group inline-flex items-center gap-2 rounded-full glass border border-white/80 px-6 py-3 text-sm font-semibold hover:border-[#3082BE]/40 transition">
                     More projects
                     <span class="inline-flex transition-transform group-hover:translate-x-1">${arrow('right')}</span>
@@ -240,6 +287,8 @@ export function renderCaseStudy(project) {
             </div>
           </div>
         </section>
+
+${renderPublication(project)}
 
 ${renderChapters(project)}
 

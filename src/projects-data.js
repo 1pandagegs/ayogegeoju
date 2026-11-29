@@ -81,8 +81,8 @@ export const projects = [
     title: 'PayTrack SME',
     tags: ['code', 'product'],
     featured: true,
-    label: 'Fintech / IT PGD Final Project',
-    desc: 'My final project for my IT postgraduate diploma: a payment management system for small businesses, with payment requests, reconciliation and reports.',
+    label: 'Fintech / Published Research',
+    desc: 'My IT postgraduate diploma project, now a published paper: a payment management system for small businesses, with payment requests, reconciliation and reports.',
     href: '/work-paytrack-sme.html',
     image: paytrackCover
   },
