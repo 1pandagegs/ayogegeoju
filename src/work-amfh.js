@@ -3,6 +3,8 @@ import fallbackImg from './assets/a-message-for-her-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/amfh-walkthrough.mp4',
+  videoPoster: '/assets/videos/amfh-walkthrough-poster.jpg',
   slug: 'amfh',
   title: 'A Message For Her',
   category: 'Podcast Website',

@@ -3,6 +3,8 @@ import fallbackImg from './assets/swiftentry-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/swiftentry-walkthrough.mp4',
+  videoPoster: '/assets/videos/swiftentry-walkthrough-poster.jpg',
   slug: 'swiftentry',
   title: 'SwiftEntry',
   category: 'Visitor Management System',

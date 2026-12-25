@@ -3,6 +3,8 @@ import fallbackImg from './assets/resource-trackr-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/resource-trackr-walkthrough.mp4',
+  videoPoster: '/assets/videos/resource-trackr-walkthrough-poster.jpg',
   slug: 'resource-trackr',
   title: 'PRMT',
   category: 'Partner Resource Management Tracker',

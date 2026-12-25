@@ -4,6 +4,7 @@ import logoImg from './assets/logo.png'
 import coverageTrackrImg from './assets/coverage-trackr-cover.webp'
 import fallbackImg from './assets/coverage-trackr-cover.webp'
 import { arrow } from './icons.js'
+import { renderVideo } from './case-study-template.js'
 
 const roleItems = [
   'Product Design',
@@ -209,6 +210,8 @@ document.querySelector('#app').innerHTML = `
           </div>
         </div>
       </section>
+
+${renderVideo({ title: 'Coverage Trackr', video: '/assets/videos/coverage-trackr-walkthrough.mp4', videoPoster: '/assets/videos/coverage-trackr-walkthrough-poster.jpg' })}
 
       <section class="max-w-[1600px] mx-auto mt-28">
         <div class="rounded-[40px] border border-white/80 glass p-6 md:p-10">

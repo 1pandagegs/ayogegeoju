@@ -4,6 +4,7 @@ import logoImg from './assets/logo.png'
 import homeAbroadImg from './assets/home-and-abroad-cover.webp'
 import fallbackImg from './assets/home-and-abroad-cover.webp'
 import { arrow } from './icons.js'
+import { renderVideo } from './case-study-template.js'
 
 const roleItems = [
   'Product Design',
@@ -209,6 +210,8 @@ document.querySelector('#app').innerHTML = `
           </div>
         </div>
       </section>
+
+${renderVideo({ title: 'Home and Abroad', video: '/assets/videos/home-and-abroad-walkthrough.mp4', videoPoster: '/assets/videos/home-and-abroad-walkthrough-poster.jpg' })}
 
       <section class="max-w-[1600px] mx-auto mt-28">
         <div class="rounded-[40px] border border-white/80 glass p-6 md:p-10">

@@ -3,6 +3,8 @@ import coverImg from './assets/pathfinder-ai-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/pathfinder-ai-walkthrough.mp4',
+  videoPoster: '/assets/videos/pathfinder-ai-walkthrough-poster.jpg',
   ...{
   "title": "Pathfinder AI",
   "category": "AI Product / Designed + Built",

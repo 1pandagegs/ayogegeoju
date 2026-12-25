@@ -3,6 +3,8 @@ import coverImg from './assets/gmpt-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/gmpt-walkthrough.mp4',
+  videoPoster: '/assets/videos/gmpt-walkthrough-poster.jpg',
   ...{
   "title": "GM-PT",
   "category": "Mobile App / Designed + Built",

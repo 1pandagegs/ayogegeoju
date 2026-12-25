@@ -3,6 +3,8 @@ import coverImg from './assets/as5-group-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/as5-group-walkthrough.mp4',
+  videoPoster: '/assets/videos/as5-group-walkthrough-poster.jpg',
   ...{
   "title": "AS5 Group",
   "category": "Real Estate / Hand-coded Website",

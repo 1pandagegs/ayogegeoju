@@ -3,6 +3,8 @@ import fallbackImg from './assets/mundayne-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/mundayne-walkthrough.mp4',
+  videoPoster: '/assets/videos/mundayne-walkthrough-poster.jpg',
   slug: 'mundayne',
   title: 'Mundayne',
   category: 'Habit Tracker / Task Management App',

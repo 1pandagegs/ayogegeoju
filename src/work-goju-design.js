@@ -3,6 +3,8 @@ import fallbackImg from './assets/goju-design-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/goju-design-walkthrough.mp4',
+  videoPoster: '/assets/videos/goju-design-walkthrough-poster.jpg',
   slug: 'goju-design',
   title: 'Goju Design Website',
   category: 'Studio Website',

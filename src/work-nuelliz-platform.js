@@ -6,6 +6,8 @@ import { renderCaseStudy } from './case-study-template.js'
 // paste the prototype URL into liveLink below so the "Live project" button appears.
 
 renderCaseStudy({
+  video: '/assets/videos/nuelliz-platform-walkthrough.mp4',
+  videoPoster: '/assets/videos/nuelliz-platform-walkthrough-poster.jpg',
   slug: 'nuelliz-platform',
   title: 'Nuelliz Platform',
   category: 'Product Design / 0 to 1 platform',

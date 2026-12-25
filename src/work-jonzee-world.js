@@ -3,6 +3,8 @@ import coverImg from './assets/jonzee-world-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/jonzee-world-walkthrough.mp4',
+  videoPoster: '/assets/videos/jonzee-world-walkthrough-poster.jpg',
   ...{
   "title": "Jonzee World",
   "category": "Original Characters / Collectibles",

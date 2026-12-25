@@ -3,6 +3,8 @@ import coverImg from './assets/babylon-purse-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/babylon-purse-walkthrough.mp4',
+  videoPoster: '/assets/videos/babylon-purse-walkthrough-poster.jpg',
   ...{
   "title": "Babylon Purse",
   "category": "Personal Finance / Designed + Built",

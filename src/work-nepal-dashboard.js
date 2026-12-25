@@ -3,6 +3,8 @@ import coverImg from './assets/nepal-dashboard-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/nepal-dashboard-walkthrough.mp4',
+  videoPoster: '/assets/videos/nepal-dashboard-walkthrough-poster.jpg',
   ...{
   "title": "Nepal Immunization Dashboard",
   "category": "Public Health / Government Dashboard",

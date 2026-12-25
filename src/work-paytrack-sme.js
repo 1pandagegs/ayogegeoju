@@ -3,6 +3,8 @@ import coverImg from './assets/paytrack-sme-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/paytrack-sme-walkthrough.mp4',
+  videoPoster: '/assets/videos/paytrack-sme-walkthrough-poster.jpg',
   ...{
   "title": "PayTrack SME",
   "category": "Fintech / Designed + Built",

@@ -80,6 +80,28 @@ function renderPublication(project) {
   `
 }
 
+export function renderVideo(project) {
+  if (!project.video) return ''
+  return `
+    <section class="max-w-[1600px] mx-auto mt-28">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+        <div>
+          <p class="text-sm uppercase tracking-[0.25em] text-[#3082BE] mb-5">Walkthrough</p>
+          <h2 class="text-4xl md:text-5xl font-bold leading-[0.95] tracking-[-0.05em]">${project.videoTitle || 'See how it works.'}</h2>
+        </div>
+        <p class="text-sm text-slate-500 max-w-md md:text-right">${project.videoNote || 'A short guided tour of the product, with captions.'}</p>
+      </div>
+      <figure class="rounded-[34px] border border-white/80 glass p-3">
+        <div class="media-frame">
+          <video class="w-full h-auto block" controls playsinline preload="none"${project.videoPoster ? ` poster="${project.videoPoster}"` : ''} aria-label="${project.title} walkthrough video">
+            <source src="${project.video}" type="video/mp4" />
+          </video>
+        </div>
+      </figure>
+    </section>
+  `
+}
+
 function renderSections(project) {
   if (!project.sections || !project.sections.length) return ''
   return `
@@ -287,6 +309,8 @@ export function renderCaseStudy(project) {
             </div>
           </div>
         </section>
+
+${renderVideo(project)}
 
 ${renderPublication(project)}
 

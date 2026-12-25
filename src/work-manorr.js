@@ -3,6 +3,8 @@ import fallbackImg from './assets/manorr-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/manorr-walkthrough.mp4',
+  videoPoster: '/assets/videos/manorr-walkthrough-poster.jpg',
   slug: 'manorr',
   title: 'Manorr',
   category: 'Real Estate / Estate Operations',

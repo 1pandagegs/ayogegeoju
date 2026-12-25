@@ -3,6 +3,8 @@ import fallbackImg from './assets/sydaar-lms-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/sydaar-lms-walkthrough.mp4',
+  videoPoster: '/assets/videos/sydaar-lms-walkthrough-poster.jpg',
   slug: 'sydaar-lms',
   title: 'SYDAAR LMS',
   category: 'Learning Management System',

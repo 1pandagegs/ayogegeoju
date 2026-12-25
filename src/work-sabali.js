@@ -3,6 +3,8 @@ import fallbackImg from './assets/sabali-limited-cover.webp'
 import { renderCaseStudy } from './case-study-template.js'
 
 renderCaseStudy({
+  video: '/assets/videos/sabali-walkthrough.mp4',
+  videoPoster: '/assets/videos/sabali-walkthrough-poster.jpg',
   slug: 'sabali',
   title: 'Sabali Limited',
   category: 'Agro / Corporate Website',
