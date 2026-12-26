@@ -351,7 +351,7 @@ export function createPosterWall(host, items, options = {}) {
       lastY = e.clientY
       lastT = now
       lastInteraction = now
-      if (moved > 6 && hovered) { hovered = null; setCaption(null) }
+      if (moved > 6 && hovered) { hovered = null; host.classList.remove('is-hovering'); setCaption(null) }
       return
     }
     if (selected || e.pointerType === 'touch') return
