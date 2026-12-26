@@ -111,6 +111,7 @@ const fragmentShader = /* glsl */ `
   }
 `
 
+import { prefersReducedMotion } from './poster-wall-support.js'
 export { supportsPosterWall } from './poster-wall-support.js'
 
 const textureCache = new Map()
@@ -151,6 +152,7 @@ const lerp = (a, b, t) => a + (b - a) * t
  */
 export function createPosterWall(host, items, options = {}) {
   const cardAspect = options.cardAspect || 1.5
+  const calm = prefersReducedMotion()
   const isCoarse = window.matchMedia('(pointer: coarse)').matches
   const R = 6
   const cardH = cardAspect >= 1 ? 1.05 : 1.3
@@ -438,24 +440,24 @@ export function createPosterWall(host, items, options = {}) {
     raf = 0
     const dt = Math.min(0.05, (now - prev) / 1000)
     prev = now
-    shared.uTime.value += dt
+    if (!calm) shared.uTime.value += dt
 
     if (focusTween) {
-      focusTween.t = Math.min(1, focusTween.t + dt / 0.6)
+      focusTween.t = Math.min(1, focusTween.t + dt / (calm ? 0.3 : 0.6))
       const e = 1 - Math.pow(1 - focusTween.t, 3)
       offset.x = lerp(focusTween.fromX, focusTween.toX, e)
       offset.y = lerp(focusTween.fromY, focusTween.toY, e)
     } else if (!dragging) {
       offset.x += vel.x * dt
       offset.y += vel.y * dt
-      const damp = Math.exp(-dt * 3.2)
+      const damp = Math.exp(-dt * (calm ? 12 : 3.2))
       vel.x *= damp
       vel.y *= damp
       // gentle drift when nobody is touching it
-      if (!selected && now - lastInteraction > 2500) offset.x -= dt * 0.14
+      if (!calm && !selected && now - lastInteraction > 2500) offset.x -= dt * 0.14
     }
 
-    const bendScale = 0.05
+    const bendScale = calm ? 0 : 0.05
     shared.uVel.value = {
       x: Math.max(-0.6, Math.min(0.6, vel.x * bendScale)),
       y: Math.max(-0.6, Math.min(0.6, vel.y * bendScale))

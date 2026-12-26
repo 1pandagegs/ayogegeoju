@@ -54,9 +54,9 @@ import bApparel2 from './assets/brand/brand-apparel-2.webp'
 import bApparel3 from './assets/brand/brand-apparel-3.webp'
 import bApparel4 from './assets/brand/brand-apparel-4.webp'
 import { arrow } from './icons.js'
-import { supportsPosterWall } from './poster-wall-support.js'
+import { hasWebGL2 } from './poster-wall-support.js'
 
-const wallSupported = supportsPosterWall()
+const wallSupported = hasWebGL2()
 let brandView = 'grid'
 let brandWall = null
 
@@ -268,7 +268,7 @@ function renderBrandGallery(type = 'all') {
             `).join('')}
           </div>
 
-          ${wallSupported ? `
+          ${`
             <div class="inline-flex rounded-full border border-white/80 glass p-1" role="group" aria-label="Gallery view">
               ${[['grid', 'Grid'], ['wall', 'Wall view']].map(([value, label]) => `
                 <button
@@ -281,7 +281,7 @@ function renderBrandGallery(type = 'all') {
                 </button>
               `).join('')}
             </div>
-          ` : ''}
+          `}
         </div>
       </div>
 
@@ -290,7 +290,12 @@ function renderBrandGallery(type = 'all') {
       </div>
 
       <div id="brand-wall" class="poster-wall border border-white/80 ${brandView === 'wall' ? '' : 'hidden'}">
-        <div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore · tap to open</div>
+        ${wallSupported ? '' : `
+          <div class="absolute inset-0 z-[3] flex items-center justify-center p-8 text-center">
+            <p class="max-w-md text-slate-600 leading-relaxed">The wall view needs 3D graphics, which this browser has switched off. In Chrome, turn on <strong>Use graphics acceleration when available</strong> in Settings, then reload this page.</p>
+          </div>
+        `}
+        ${wallSupported ? '<div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore · tap to open</div>' : ''}
         <div class="poster-wall-caption" aria-hidden="true"></div>
       </div>
     </div>
@@ -349,7 +354,7 @@ function destroyBrandWall() {
 
 function mountBrandWall() {
   const host = document.querySelector('#brand-wall')
-  if (!host || brandWall) return
+  if (!host || brandWall || !wallSupported) return
   import('./poster-wall.js').then(({ createPosterWall }) => {
     if (!host.isConnected || brandView !== 'wall' || brandWall) return
     brandWall = createPosterWall(host, wallItemsFrom(currentLightboxItems), {
