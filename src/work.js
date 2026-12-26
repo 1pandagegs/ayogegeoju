@@ -54,6 +54,11 @@ import bApparel2 from './assets/brand/brand-apparel-2.webp'
 import bApparel3 from './assets/brand/brand-apparel-3.webp'
 import bApparel4 from './assets/brand/brand-apparel-4.webp'
 import { arrow } from './icons.js'
+import { supportsPosterWall } from './poster-wall-support.js'
+
+const wallSupported = supportsPosterWall()
+let brandView = 'grid'
+let brandWall = null
 
 const brandTabs = [
   { label: 'All', value: 'all' },
@@ -249,22 +254,44 @@ function renderBrandGallery(type = 'all') {
   currentLightboxItems = filteredItems
 
   projectGrid.innerHTML = `
-    <div class="xl:col-span-3">
+    <div class="lg:col-span-2 xl:col-span-3">
       <div class="rounded-[36px] border border-white/80 glass p-5 md:p-6 mb-8">
-        <div class="flex flex-wrap gap-3">
-          ${brandTabs.map((tab, index) => `
-            <button
-              data-brand-tab="${tab.value}"
-              class="brand-tab  ${index === 0 ? 'bg-[#3082BE] text-white border-[#3082BE]' : 'glass text-slate-600 border-white/80'}  h-[48px] px-5 rounded-full border text-sm font-semibold transition hover:border-[#3082BE]/40"
-            >
-              ${tab.label}
-            </button>
-          `).join('')}
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-3">
+            ${brandTabs.map((tab, index) => `
+              <button
+                data-brand-tab="${tab.value}"
+                class="brand-tab  ${index === 0 ? 'bg-[#3082BE] text-white border-[#3082BE]' : 'glass text-slate-600 border-white/80'}  h-[48px] px-5 rounded-full border text-sm font-semibold transition hover:border-[#3082BE]/40"
+              >
+                ${tab.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${wallSupported ? `
+            <div class="inline-flex rounded-full border border-white/80 glass p-1" role="group" aria-label="Gallery view">
+              ${[['grid', 'Grid'], ['wall', 'Wall view']].map(([value, label]) => `
+                <button
+                  type="button"
+                  data-brand-view="${value}"
+                  aria-pressed="${brandView === value}"
+                  class="brand-view h-[40px] px-4 rounded-full text-sm font-semibold transition ${brandView === value ? 'bg-[#0b1530] text-white' : 'text-slate-600 hover:text-[#3082BE]'}"
+                >
+                  ${label}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       </div>
 
-      <div id="brand-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div id="brand-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 ${brandView === 'wall' ? 'hidden' : ''}">
         ${filteredItems.map((item, i) => buildBrandCard(item, i)).join('')}
+      </div>
+
+      <div id="brand-wall" class="poster-wall border border-white/80 ${brandView === 'wall' ? '' : 'hidden'}">
+        <div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore · tap to open</div>
+        <div class="poster-wall-caption" aria-hidden="true"></div>
       </div>
     </div>
   `
@@ -293,11 +320,71 @@ function renderBrandGallery(type = 'all') {
       const galleryGrid = document.querySelector('#brand-gallery-grid')
       galleryGrid.innerHTML = filtered.map((item, i) => buildBrandCard(item, i)).join('')
       attachBrandCardListeners()
+      if (brandWall) brandWall.setItems(wallItemsFrom(filtered))
     })
   })
+
+  document.querySelectorAll('.brand-view').forEach(button => {
+    button.addEventListener('click', () => setBrandView(button.dataset.brandView))
+  })
+
+  if (brandView === 'wall') mountBrandWall()
+}
+
+// Every image in the current filter becomes one card on the wall
+function wallItemsFrom(entries) {
+  const out = []
+  entries.forEach((entry, entryIndex) => {
+    entry.images.forEach((image, sub) => {
+      out.push({ image, title: entry.title, label: entry.type.replaceAll('-', ' '), entryIndex, sub })
+    })
+  })
+  return out
+}
+
+function destroyBrandWall() {
+  if (brandWall) brandWall.destroy()
+  brandWall = null
+}
+
+function mountBrandWall() {
+  const host = document.querySelector('#brand-wall')
+  if (!host || brandWall) return
+  import('./poster-wall.js').then(({ createPosterWall }) => {
+    if (!host.isConnected || brandView !== 'wall' || brandWall) return
+    brandWall = createPosterWall(host, wallItemsFrom(currentLightboxItems), {
+      cardAspect: 0.8,
+      caption: host.querySelector('.poster-wall-caption'),
+      onSelect: item => {
+        openLightbox(item.entryIndex)
+        if (item.sub) {
+          currentSubIndex = item.sub
+          updateLightboxImage()
+          renderThumbnails(currentLightboxItems[currentLightboxIndex])
+        }
+      }
+    })
+  }).catch(() => setBrandView('grid'))
+}
+
+function setBrandView(view) {
+  brandView = view
+  document.querySelectorAll('.brand-view').forEach(btn => {
+    const on = btn.dataset.brandView === view
+    btn.setAttribute('aria-pressed', String(on))
+    btn.classList.toggle('bg-[#0b1530]', on)
+    btn.classList.toggle('text-white', on)
+    btn.classList.toggle('text-slate-600', !on)
+    btn.classList.toggle('hover:text-[#3082BE]', !on)
+  })
+  document.querySelector('#brand-gallery-grid')?.classList.toggle('hidden', view === 'wall')
+  document.querySelector('#brand-wall')?.classList.toggle('hidden', view !== 'wall')
+  if (view === 'wall') mountBrandWall()
+  else destroyBrandWall()
 }
 
 function renderProjects(tab = 'featured') {
+  destroyBrandWall()
   if (tab === 'brand') {
     renderBrandGallery()
     const caseStudies = projectsFor('brand')
@@ -668,6 +755,7 @@ function closeLightbox() {
   backdrop.classList.add('opacity-0', 'pointer-events-none')
   backdrop.classList.remove('opacity-100')
   document.body.style.overflow = ''
+  if (brandWall) brandWall.reset()
 }
 
 btnClose.addEventListener('click', closeLightbox)

@@ -8,7 +8,10 @@ import { projects } from './projects-data.js'
 import { arrow } from './icons.js'
 import { cvButton } from './cv.js'
 
+import { supportsPosterWall } from './poster-wall-support.js'
+
 const selectedProducts = projects.filter(project => project.featured)
+const wallProjects = projects.filter(project => !project.featured && project.image)
 const galleryProjects = projects.filter(project => !project.featured).slice(0, 8)
 
 document.querySelector('#app').innerHTML = `
@@ -251,7 +254,12 @@ document.querySelector('#app').innerHTML = `
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="gallery-wall" class="poster-wall border border-white/80 hidden">
+          <div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore</div>
+          <div class="poster-wall-caption" aria-hidden="true"></div>
+        </div>
+
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           ${galleryProjects.map((item, index) => `
             <a href="${item.href}" class="group rounded-[30px] border border-white/80 glass overflow-hidden hover:bg-white/85 transition duration-300 hover:-translate-y-1 block">
               <div class="m-2.5 mb-0 aspect-[3/2] media-frame">
@@ -408,4 +416,47 @@ if (bg1 && bg2) {
     }
     inactiveBg.src = nextImgSrc
   }, 5000)
+}
+// ---- 3D poster wall (falls back to the normal grid without WebGL or with reduced motion)
+const wallHost = document.querySelector('#gallery-wall')
+const galleryGrid = document.querySelector('#gallery-grid')
+
+if (wallHost && galleryGrid && supportsPosterWall()) {
+  wallHost.classList.remove('hidden')
+  galleryGrid.classList.add('sr-only')
+
+  let wall = null
+  const mountWall = () => {
+    import('./poster-wall.js').then(({ createPosterWall }) => {
+      wall = createPosterWall(wallHost, wallProjects, {
+        cardAspect: 1.5,
+        caption: wallHost.querySelector('.poster-wall-caption'),
+        onSelect: item => {
+          if (item.external) {
+            window.open(item.href, '_blank', 'noopener')
+            setTimeout(() => wall && wall.reset(), 400)
+          } else {
+            window.location.href = item.href
+          }
+        }
+      })
+    }).catch(() => {
+      wallHost.classList.add('hidden')
+      galleryGrid.classList.remove('sr-only')
+    })
+  }
+
+  // load three.js only when the section comes near the screen
+  const lazy = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      lazy.disconnect()
+      mountWall()
+    }
+  }, { rootMargin: '600px' })
+  lazy.observe(wallHost)
+
+  // coming back with the browser's back button: put the picked card back on the wall
+  window.addEventListener('pageshow', e => {
+    if (e.persisted && wall) wall.reset()
+  })
 }
