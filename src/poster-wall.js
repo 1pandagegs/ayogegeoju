@@ -49,10 +49,10 @@ const vertexShader = /* glsl */ `
     vec3 dir = vec3(sin(theta) * cos(phi), sin(phi), -cos(theta) * cos(phi));
     vec3 right = vec3(cos(theta), 0.0, sin(theta));
     vec3 up = cross(right, dir);
-    vec3 flat = dir * (uR * 0.42) + right * local.x + up * local.y;
+    vec3 flatPos = dir * (uR * 0.42) + right * local.x + up * local.y;
 
     float t = smoothstep(0.0, 1.0, uLift);
-    vec3 pos = mix(onWall, flat, t);
+    vec3 pos = mix(onWall, flatPos, t);
     gl_Position = projectionMatrix * viewMatrix * vec4(pos, 1.0);
   }
 `
