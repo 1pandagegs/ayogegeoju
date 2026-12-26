@@ -10,9 +10,20 @@ import { arrow } from './icons.js'
 import { cvButton } from './cv.js'
 
 import { supportsPosterWall } from './poster-wall-support.js'
+import { brandGallery } from './brand-gallery.js'
 
 const selectedProducts = projects.filter(project => project.featured)
-const wallProjects = projects.filter(project => !project.featured && project.image)
+// Wall cards: every project cover plus every brand and illustration image, mixed together
+const wallProjects = (() => {
+  const covers = projects.filter(p => p.image).map(p => ({ image: p.image, title: p.title, label: p.label, href: p.href, external: p.external }))
+  const brand = brandGallery.flatMap(entry => entry.images.map(image => ({ image, title: entry.title, label: entry.type.replaceAll('-', ' '), href: '/work.html#brand' })))
+  const mixed = []
+  const step = Math.max(1, Math.round(brand.length / covers.length))
+  let b = 0
+  covers.forEach(cover => { mixed.push(cover); for (let k = 0; k < step && b < brand.length; k++) mixed.push(brand[b++]) })
+  while (b < brand.length) mixed.push(brand[b++])
+  return mixed
+})()
 const galleryProjects = projects.filter(project => !project.featured).slice(0, 8)
 
 document.querySelector('#app').innerHTML = `
@@ -430,7 +441,8 @@ if (wallHost && galleryGrid && supportsPosterWall()) {
   const mountWall = () => {
     import('./poster-wall.js').then(({ createPosterWall }) => {
       wall = createPosterWall(wallHost, wallProjects, {
-        cardAspect: 1.5,
+        cardAspect: 1.2,
+        cardHeight: 0.82,
         caption: wallHost.querySelector('.poster-wall-caption'),
         onSelect: item => {
           if (item.external) {

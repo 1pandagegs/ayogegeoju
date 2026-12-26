@@ -155,10 +155,11 @@ export function createPosterWall(host, items, options = {}) {
   const calm = prefersReducedMotion()
   const isCoarse = window.matchMedia('(pointer: coarse)').matches
   const R = 6
-  const cardH = cardAspect >= 1 ? 1.05 : 1.3
+  const cardH = options.cardHeight || (cardAspect >= 1 ? 1.05 : 1.3)
   const cardW = cardH * cardAspect
-  const cellW = cardW + 0.42
-  const cellH = cardH + 0.42
+  const gap = Math.min(0.42, cardH * 0.32)
+  const cellW = cardW + gap
+  const cellH = cardH + gap
 
   const renderer = new WebGLRenderer({ antialias: !isCoarse, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCoarse ? 1.5 : 1.75))
@@ -228,7 +229,7 @@ export function createPosterWall(host, items, options = {}) {
     cell.loaded = 0
     if (!cell.item) return
     const url = cell.item.image
-    loadTexture(url, isCoarse ? 480 : 720)
+    loadTexture(url, isCoarse ? 400 : 560)
       .then(({ tex, aspect }) => {
         if (cell.item?.image !== url) return
         mat.uniforms.uTex.value = tex
@@ -454,7 +455,7 @@ export function createPosterWall(host, items, options = {}) {
       vel.x *= damp
       vel.y *= damp
       // gentle drift when nobody is touching it
-      if (!calm && !selected && now - lastInteraction > 2500) offset.x -= dt * 0.14
+      if (!selected && now - lastInteraction > 1500) offset.x -= dt * (calm ? 0.08 : 0.14)
     }
 
     const bendScale = calm ? 0 : 0.05
