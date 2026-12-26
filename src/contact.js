@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
 import logoImg from './assets/logo.png'
 import { arrow } from './icons.js'
 import { cvButton } from './cv.js'

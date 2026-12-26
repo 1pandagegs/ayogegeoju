@@ -1,9 +1,36 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
 
+// Chrome and Edge start loading a page as soon as a visitor hovers or presses a link to it,
+// so moving between pages feels instant. Other browsers ignore this.
+const speculationRules = {
+  name: 'speculation-rules',
+  transformIndexHtml() {
+    return [{
+      tag: 'script',
+      attrs: { type: 'speculationrules' },
+      children: JSON.stringify({
+        prerender: [{
+          where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.pdf' } }, { not: { href_matches: '/*\\?*' } }] },
+          eagerness: 'moderate'
+        }]
+      }),
+      injectTo: 'head'
+    }]
+  }
+}
+
 export default defineConfig({
+  plugins: [speculationRules],
   build: {
-    rollupOptions: {
+    chunkSizeWarningLimit: 600,
+    rolldownOptions: {
+      output: {
+        // keep every image reference in one small file instead of one file per image
+        codeSplitting: {
+          groups: [{ name: 'images', test: /\.(webp|png|jpe?g|svg|gif)$/ }]
+        }
+      },
       input: {
         main: resolve(__dirname, 'index.html'),
         work: resolve(__dirname, 'work.html'),

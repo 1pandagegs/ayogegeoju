@@ -1,4 +1,5 @@
 import './cursor.js'
+import './motion.js'
 import logoImg from './assets/logo.png'
 import fallbackImg from './assets/coverage-trackr-cover.webp'
 import { arrow } from './icons.js'
@@ -276,7 +277,7 @@ export function renderCaseStudy(project) {
 
               <div class="relative z-10 mt-12 rounded-[32px] border border-white/90 glass p-3">
                 <div class="media-frame">
-                  <img src="${image}" alt="${project.title}" class="w-full h-auto block" />
+                  <img fetchpriority="high" decoding="async" src="${image}" alt="${project.title}" class="w-full h-auto block" />
                 </div>
               </div>
 

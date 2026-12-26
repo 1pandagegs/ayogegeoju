@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
 import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import heroCover from './assets/nepal-dashboard-cover.webp'
@@ -564,7 +565,7 @@ lightboxEl.innerHTML = `
     </button>
 
     <div class="relative max-w-4xl w-full flex flex-col items-center gap-4">
-      <img id="lightbox-img" src="" alt="" class="max-h-[68vh] max-w-full rounded-[20px] object-contain shadow-2xl transition-opacity duration-200" />
+      <img loading="lazy" decoding="async" id="lightbox-img" src="" alt="" class="max-h-[68vh] max-w-full rounded-[20px] object-contain shadow-2xl transition-opacity duration-200" />
 
       <div class="flex flex-col items-center gap-1">
         <p id="lightbox-type" class="text-[11px] uppercase tracking-[0.22em] text-[#3082BE]"></p>
@@ -601,7 +602,7 @@ function renderThumbnails(item) {
       data-sub="${i}"
       aria-label="View image ${i + 1}"
     >
-      <img src="${img}" alt="" class="w-full h-full object-cover" />
+      <img loading="lazy" decoding="async" src="${img}" alt="" class="w-full h-full object-cover" />
     </button>
   `).join('')
 

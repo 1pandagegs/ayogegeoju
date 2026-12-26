@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
 import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import portraitImg from './assets/portrait.webp'
@@ -115,7 +116,7 @@ document.querySelector('#app').innerHTML = `
               <div aria-hidden="true" class="absolute -inset-6 rounded-[48px] bg-gradient-to-br from-[#3082BE]/25 via-violet-300/25 to-transparent blur-2xl"></div>
               <div class="relative rounded-[40px] border border-white/90 glass p-3">
                 <div class="media-frame aspect-[4/4.6]">
-                  <img src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover object-top" />
+                  <img fetchpriority="high" decoding="async" src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover object-top" />
                 </div>
               </div>
 
@@ -182,7 +183,7 @@ document.querySelector('#app').innerHTML = `
           ${selectedProducts.map((project, index) => `
             <article class="group rounded-[34px] border border-white/80 glass overflow-hidden hover:bg-white/85 transition">
               <div class="m-3 mb-0 aspect-[3/2] media-frame">
-                <img src="${project.image}" alt="${project.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                <img loading="lazy" decoding="async" src="${project.image}" alt="${project.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
               </div>
 
               <div class="p-6 md:p-8">
@@ -275,7 +276,7 @@ document.querySelector('#app').innerHTML = `
           ${galleryProjects.map((item, index) => `
             <a href="${item.href}" class="group rounded-[30px] border border-white/80 glass overflow-hidden hover:bg-white/85 transition duration-300 hover:-translate-y-1 block">
               <div class="m-2.5 mb-0 aspect-[3/2] media-frame">
-                <img src="${item.image}" alt="${item.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                <img loading="lazy" decoding="async" src="${item.image}" alt="${item.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
               </div>
 
               <div class="p-5">
