@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import portraitImg from './assets/portrait.webp'
 

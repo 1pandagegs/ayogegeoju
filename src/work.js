@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import heroCover from './assets/nepal-dashboard-cover.webp'
 import { workTabs as tabs, projectsFor } from './projects-data.js'
@@ -394,7 +395,7 @@ function renderProjects(tab = 'featured') {
     renderBrandGallery()
     const caseStudies = projectsFor('brand')
     if (caseStudies.length) {
-      projectGrid.insertAdjacentHTML('afterbegin', caseStudies.map((project, index) => projectCard(project, index)).join(''))
+      projectGrid.insertAdjacentHTML('beforeend', caseStudies.map((project, index) => projectCard(project, index)).join(''))
     }
     return
   }
