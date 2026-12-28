@@ -27,5 +27,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/work-nuelliz.html",
+      "destination": "/work-nuelliz-platform.html",
+      "permanent": true
+    },
+    {
+      "source": "/work-babylon-purse.html",
+      "destination": "/work.html",
+      "permanent": true
+    }
   ]
 }

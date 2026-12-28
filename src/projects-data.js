@@ -7,7 +7,6 @@ import homeAndAbroadCover from './assets/home-and-abroad-cover.webp'
 import resourceTrackrCover from './assets/resource-trackr-cover.webp'
 import sydaarLmsCover from './assets/sydaar-lms-cover.webp'
 import mundayneCover from './assets/mundayne-cover.webp'
-import nuellizCover from './assets/nuelliz-launch-tracker-cover.webp'
 import nuellizPlatformCover from './assets/nuelliz-platform-cover.webp'
 import gojuDesignCover from './assets/goju-design-cover.webp'
 import sabaliCover from './assets/sabali-limited-cover.webp'
@@ -17,7 +16,6 @@ import hemoTrackrCover from './assets/hemotrackr-cover.webp'
 import nepalCover from './assets/nepal-dashboard-cover.webp'
 import paytrackCover from './assets/paytrack-sme-cover.webp'
 import pathfinderCover from './assets/pathfinder-ai-cover.webp'
-import babylonCover from './assets/babylon-purse-cover.webp'
 import gmptCover from './assets/gmpt-cover.webp'
 import as5Cover from './assets/as5-group-cover.webp'
 import skillsCover from './assets/claude-skills-cover.webp'
@@ -140,14 +138,6 @@ export const projects = [
     image: resourceTrackrCover
   },
   {
-    title: 'Babylon Purse',
-    tags: ['code'],
-    label: 'Personal Finance / Next.js + Supabase',
-    desc: 'An income and expense ledger built on the money rules of The Richest Man in Babylon: save first, clear debt, control spending.',
-    href: '/work-babylon-purse.html',
-    image: babylonCover
-  },
-  {
     title: 'GM-PT',
     tags: ['code'],
     label: 'Mobile App / React Native',
@@ -266,14 +256,6 @@ export const projects = [
     desc: 'A mobile app designed and built to help users manage habits, tasks, routines and daily progress.',
     href: '/work-mundayne.html',
     image: mundayneCover
-  },
-  {
-    title: 'Nuelliz Launch Tracker',
-    tags: ['code'],
-    label: 'Dashboard / React + Vite',
-    desc: 'A React and Vite dashboard designed and developed to track launch tasks, progress and execution planning.',
-    href: '/work-nuelliz.html',
-    image: nuellizCover
   },
   {
     title: 'Sabali Limited',
