@@ -116,12 +116,40 @@ export { supportsPosterWall } from './poster-wall-support.js'
 
 const textureCache = new Map()
 
+// The wall draws cards at most 560 px wide, so it loads small copies from /assets/wall/
+// (made from the same images) instead of the full-size covers. Falls back to the original.
+function thumbFor(url) {
+  const file = String(url).split('?')[0].split('/').pop()
+  let base = file.replace(/\.(webp|png|jpe?g)$/i, '')
+  if (import.meta.env.PROD) base = base.replace(/-[A-Za-z0-9_-]{8}$/, '')
+  return `/assets/wall/${base}.webp`
+}
+
+// Load a few images at a time, so the cards people see first are not stuck behind the rest.
+const MAX_LOADS = 6
+let activeLoads = 0
+const loadQueue = []
+function runQueue() {
+  while (activeLoads < MAX_LOADS && loadQueue.length) {
+    const job = loadQueue.shift()
+    activeLoads++
+    job().finally(() => { activeLoads--; runQueue() })
+  }
+}
+function fetchImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => resolve(img)
+    img.onerror = reject
+    img.src = src
+  })
+}
+
 function loadTexture(url, maxSide) {
   if (textureCache.has(url)) return textureCache.get(url)
   const promise = new Promise((resolve, reject) => {
-    const img = new Image()
-    img.decoding = 'async'
-    img.onload = () => {
+    loadQueue.push(() => fetchImage(thumbFor(url)).catch(() => fetchImage(url)).then(img => {
       const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight))
       const w = Math.max(2, Math.round(img.naturalWidth * scale))
       const h = Math.max(2, Math.round(img.naturalHeight * scale))
@@ -134,9 +162,8 @@ function loadTexture(url, maxSide) {
       tex.magFilter = LinearFilter
       tex.generateMipmaps = true
       resolve({ tex, aspect: w / h })
-    }
-    img.onerror = reject
-    img.src = url
+    }).catch(reject))
+    runQueue()
   })
   textureCache.set(url, promise)
   return promise
@@ -258,9 +285,11 @@ export function createPosterWall(host, items, options = {}) {
         scene.add(mesh)
         const cell = { mesh, col: c, row: r, item: itemFor(c, r), cx: 0, cy: 0, lift: 0, dim: 0, hover: 0, loaded: 0, loadedTarget: 0 }
         cells.push(cell)
-        assignTexture(cell)
       }
     }
+    // load the middle of the wall first, then work outwards
+    const midC = (cols - 1) / 2, midR = (rows - 1) / 2
+    cells.slice().sort((a, b) => Math.hypot(a.col - midC, (a.row - midR) * 1.4) - Math.hypot(b.col - midC, (b.row - midR) * 1.4)).forEach(assignTexture)
   }
 
   function wrapCenter(cell) {
