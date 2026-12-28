@@ -57,7 +57,18 @@ export default defineConfig({
         gmpt: resolve(__dirname, 'work-gmpt.html'),
         as5Group: resolve(__dirname, 'work-as5-group.html'),
         claudeSkills: resolve(__dirname, 'work-claude-skills.html'),
-        jonzeeWorld: resolve(__dirname, 'work-jonzee-world.html')
+        jonzeeWorld: resolve(__dirname, 'work-jonzee-world.html'),
+        n8nMeetingNotesToTasks: resolve(__dirname, 'work-n8n-meeting-notes-to-tasks.html'),
+        n8nLeadQualifier: resolve(__dirname, 'work-n8n-lead-qualifier.html'),
+        n8nDocsSupportChatbot: resolve(__dirname, 'work-n8n-docs-support-chatbot.html'),
+        n8nContentRepurposer: resolve(__dirname, 'work-n8n-content-repurposer.html'),
+        n8nInvoiceReader: resolve(__dirname, 'work-n8n-invoice-reader.html'),
+        n8nInboxSorter: resolve(__dirname, 'work-n8n-inbox-sorter.html'),
+        n8nUpworkJobFinder: resolve(__dirname, 'work-n8n-upwork-job-finder.html'),
+        n8nWhatsappOrderAssistant: resolve(__dirname, 'work-n8n-whatsapp-order-assistant.html'),
+        n8nBrandContentStudio: resolve(__dirname, 'work-n8n-brand-content-studio.html'),
+        n8nImageTo3D: resolve(__dirname, 'work-n8n-image-to-3d.html'),
+        n8nAiAdStudio: resolve(__dirname, 'work-n8n-ai-ad-studio.html')
       }
     }
   }
