@@ -1,5 +1,7 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
+import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import portraitImg from './assets/portrait.webp'
 
@@ -8,7 +10,21 @@ import { projects } from './projects-data.js'
 import { arrow } from './icons.js'
 import { cvButton } from './cv.js'
 
+import { supportsPosterWall } from './poster-wall-support.js'
+import { brandGallery } from './brand-gallery.js'
+
 const selectedProducts = projects.filter(project => project.featured)
+// Wall cards: every project cover plus every brand and illustration image, mixed together
+const wallProjects = (() => {
+  const covers = projects.filter(p => p.image).map(p => ({ image: p.image, title: p.title, label: p.label, href: p.href, external: p.external }))
+  const brand = brandGallery.flatMap(entry => entry.images.map(image => ({ image, title: entry.title, label: entry.type.replaceAll('-', ' '), href: '/work.html#brand' })))
+  const mixed = []
+  const step = Math.max(1, Math.round(brand.length / covers.length))
+  let b = 0
+  covers.forEach(cover => { mixed.push(cover); for (let k = 0; k < step && b < brand.length; k++) mixed.push(brand[b++]) })
+  while (b < brand.length) mixed.push(brand[b++])
+  return mixed
+})()
 const galleryProjects = projects.filter(project => !project.featured).slice(0, 8)
 
 document.querySelector('#app').innerHTML = `
@@ -100,7 +116,7 @@ document.querySelector('#app').innerHTML = `
               <div aria-hidden="true" class="absolute -inset-6 rounded-[48px] bg-gradient-to-br from-[#3082BE]/25 via-violet-300/25 to-transparent blur-2xl"></div>
               <div class="relative rounded-[40px] border border-white/90 glass p-3">
                 <div class="media-frame aspect-[4/4.6]">
-                  <img src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover object-top" />
+                  <img fetchpriority="high" decoding="async" src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover object-top" />
                 </div>
               </div>
 
@@ -167,7 +183,7 @@ document.querySelector('#app').innerHTML = `
           ${selectedProducts.map((project, index) => `
             <article class="group rounded-[34px] border border-white/80 glass overflow-hidden hover:bg-white/85 transition">
               <div class="m-3 mb-0 aspect-[3/2] media-frame">
-                <img src="${project.image}" alt="${project.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                <img loading="lazy" decoding="async" src="${project.image}" alt="${project.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
               </div>
 
               <div class="p-6 md:p-8">
@@ -251,11 +267,16 @@ document.querySelector('#app').innerHTML = `
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="gallery-wall" class="poster-wall border border-white/80 hidden">
+          <div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore</div>
+          <div class="poster-wall-caption" aria-hidden="true"></div>
+        </div>
+
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           ${galleryProjects.map((item, index) => `
             <a href="${item.href}" class="group rounded-[30px] border border-white/80 glass overflow-hidden hover:bg-white/85 transition duration-300 hover:-translate-y-1 block">
               <div class="m-2.5 mb-0 aspect-[3/2] media-frame">
-                <img src="${item.image}" alt="${item.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                <img loading="lazy" decoding="async" src="${item.image}" alt="${item.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
               </div>
 
               <div class="p-5">
@@ -408,4 +429,48 @@ if (bg1 && bg2) {
     }
     inactiveBg.src = nextImgSrc
   }, 5000)
+}
+// ---- 3D poster wall (falls back to the normal grid without WebGL or with reduced motion)
+const wallHost = document.querySelector('#gallery-wall')
+const galleryGrid = document.querySelector('#gallery-grid')
+
+if (wallHost && galleryGrid && supportsPosterWall()) {
+  wallHost.classList.remove('hidden')
+  galleryGrid.classList.add('sr-only')
+
+  let wall = null
+  const mountWall = () => {
+    import('./poster-wall.js').then(({ createPosterWall }) => {
+      wall = createPosterWall(wallHost, wallProjects, {
+        cardAspect: 1.2,
+        cardHeight: 0.82,
+        caption: wallHost.querySelector('.poster-wall-caption'),
+        onSelect: item => {
+          if (item.external) {
+            window.open(item.href, '_blank', 'noopener')
+            setTimeout(() => wall && wall.reset(), 400)
+          } else {
+            window.location.href = item.href
+          }
+        }
+      })
+    }).catch(() => {
+      wallHost.classList.add('hidden')
+      galleryGrid.classList.remove('sr-only')
+    })
+  }
+
+  // load three.js only when the section comes near the screen
+  const lazy = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      lazy.disconnect()
+      mountWall()
+    }
+  }, { rootMargin: '600px' })
+  lazy.observe(wallHost)
+
+  // coming back with the browser's back button: put the picked card back on the wall
+  window.addEventListener('pageshow', e => {
+    if (e.persisted && wall) wall.reset()
+  })
 }

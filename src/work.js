@@ -1,59 +1,19 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
+import './preview-badge.js'
 import logoImg from './assets/logo.png'
 import heroCover from './assets/nepal-dashboard-cover.webp'
 import { workTabs as tabs, projectsFor } from './projects-data.js'
 
 
-// Brand images
-import bLogoGoju1 from './assets/brand/brand-logo-goju-design-1.webp'
-import bLogoGoju2 from './assets/brand/brand-logo-goju-design-2.webp'
-import bLogoGoju3 from './assets/brand/brand-logo-goju-design-3.webp'
-import bLogoFloralE1 from './assets/brand/brand-logo-floral-ecstasy-1.webp'
-import bLogoFloralE2 from './assets/brand/brand-logo-floral-ecstasy-2.webp'
-import bLogoFloralE3 from './assets/brand/brand-logo-floral-ecstasy-3.webp'
-import bLogoFloralE4 from './assets/brand/brand-logo-floral-ecstasy-4.webp'
-import bLogoAmfh1 from './assets/brand/brand-logo-a-message-for-her-1.webp'
-import bLogoAmfh2 from './assets/brand/brand-logo-a-message-for-her-2.webp'
-import bLogoMoodillon from './assets/brand/brand-logo-moodillon.webp'
-import bLogoIronedge1 from './assets/brand/brand-logo-ironedge-1.webp'
-import bLogoEchowaves1 from './assets/brand/brand-logo-echowaves-1.webp'
-import bLogoEchowaves2 from './assets/brand/brand-logo-echowaves-2.webp'
-import bLogoXu526 from './assets/brand/brand-logo-xu526.webp'
-import bLogoAyoG from './assets/brand/brand-logo-ayo-gegeoju.webp'
-import bLogoJonzee1 from './assets/brand/brand-logo-jonzee-world-final.webp'
-import bLogoGreenSprout1 from './assets/brand/brand-logo-green-sprout-1.webp'
-import bLogoGreenSprout2 from './assets/brand/brand-logo-green-sprout-2.webp'
-import bLogoBrewBean1 from './assets/brand/brand-logo-brew-n-bean-1.webp'
-import bLogoBrewBean2 from './assets/brand/brand-logo-brew-n-bean-2.webp'
-import bLogoBrickBeam1 from './assets/brand/brand-logo-brick-a-beam-1.webp'
-import bLogoBrickBeam2 from './assets/brand/brand-logo-brick-a-beam-2.webp'
-import bSocialAs5_1 from './assets/brand/brand-social-as5-group-1.webp'
-import bSocialAs5_2 from './assets/brand/brand-social-as5-group-2.webp'
-import bSocialHnA1 from './assets/brand/brand-social-home-and-abroad-1.webp'
-import bSocialHnA2 from './assets/brand/brand-social-home-and-abroad-2.webp'
-import bSocialHnA3 from './assets/brand/brand-social-home-and-abroad-3.webp'
-import bSocialHnA4 from './assets/brand/brand-social-home-and-abroad-4.webp'
-import bSocialHnA5 from './assets/brand/brand-social-home-and-abroad-5.webp'
-import bSocialHnA6 from './assets/brand/brand-social-home-and-abroad-6.webp'
-import bSocialHnA7 from './assets/brand/brand-social-home-and-abroad-7.webp'
-import bSocialHnA8 from './assets/brand/brand-social-home-and-abroad-8.webp'
-import bSocialHnA9 from './assets/brand/brand-social-home-and-abroad-9.webp'
-import bSocialHnA10 from './assets/brand/brand-social-home-and-abroad-10.webp'
-import bIdentityCards1 from './assets/brand/brand-identity-cards-1.webp'
-import bIdentityCards2 from './assets/brand/brand-identity-cards-2.webp'
-import bIdentityCards3 from './assets/brand/brand-identity-cards-3.webp'
-import bIdentityCards4 from './assets/brand/brand-identity-cards-4.webp'
-import bIdentityPackaging from './assets/brand/brand-identity-packaging.webp'
-import bIdentityBackdrops from './assets/brand/brand-identity-backdrops.webp'
-import bIdentityOthers1 from './assets/brand/brand-identity-others-1.webp'
-import bIdentityOthers2 from './assets/brand/brand-identity-others-2.webp'
-import bIdentityOthers3 from './assets/brand/brand-identity-others-3.webp'
-import bApparel1 from './assets/brand/brand-apparel-1.webp'
-import bApparel2 from './assets/brand/brand-apparel-2.webp'
-import bApparel3 from './assets/brand/brand-apparel-3.webp'
-import bApparel4 from './assets/brand/brand-apparel-4.webp'
+import { brandGallery } from './brand-gallery.js'
 import { arrow } from './icons.js'
+import { hasWebGL2 } from './poster-wall-support.js'
+
+const wallSupported = hasWebGL2()
+let brandView = 'grid'
+let brandWall = null
 
 const brandTabs = [
   { label: 'All', value: 'all' },
@@ -65,84 +25,6 @@ const brandTabs = [
 
 const fallbackImg = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%230f172a%22/%3E%3C/svg%3E'
 
-// Brand image gallery — all real files imported above
-const brandGallery = [
-  // Logos
-  {
-    title: 'Goju Design Solutions',
-    type: 'logos',
-    images: [bLogoGoju1, bLogoGoju2, bLogoGoju3]
-  },
-  {
-    title: 'Floral Ecstasy',
-    type: 'logos',
-    images: [bLogoFloralE1, bLogoFloralE2, bLogoFloralE3, bLogoFloralE4]
-  },
-  {
-    title: 'A Message For Her',
-    type: 'logos',
-    images: [bLogoAmfh1, bLogoAmfh2]
-  },
-  { title: 'Moodillon', type: 'logos', images: [bLogoMoodillon] },
-  { title: 'IronEdge', type: 'logos', images: [bLogoIronedge1] },
-  {
-    title: 'EchoWaves',
-    type: 'logos',
-    images: [bLogoEchowaves1, bLogoEchowaves2]
-  },
-  { title: 'XU526', type: 'logos', images: [bLogoXu526] },
-  { title: 'Ayo Gegeoju', type: 'logos', images: [bLogoAyoG] },
-  {
-    title: 'Brick & Beam',
-    type: 'logos',
-    images: [bLogoBrickBeam1, bLogoBrickBeam2]
-  },
-  {
-    title: 'Jonzee World (JWI)',
-    type: 'logos',
-    images: [bLogoJonzee1]
-  },
-  {
-    title: 'Green Sprout',
-    type: 'logos',
-    images: [bLogoGreenSprout1, bLogoGreenSprout2]
-  },
-  {
-    title: 'Brew & Bean',
-    type: 'logos',
-    images: [bLogoBrewBean1, bLogoBrewBean2]
-  },
-  // Social Media
-  {
-    title: 'AS5 Group',
-    type: 'social-media',
-    images: [bSocialAs5_1, bSocialAs5_2]
-  },
-  {
-    title: 'Home & Abroad',
-    type: 'social-media',
-    images: [bSocialHnA1, bSocialHnA2, bSocialHnA3, bSocialHnA4, bSocialHnA5, bSocialHnA6, bSocialHnA7, bSocialHnA8, bSocialHnA9, bSocialHnA10]
-  },
-  // Brand Identity
-  {
-    title: 'Business Cards',
-    type: 'brand-identity',
-    images: [bIdentityCards1, bIdentityCards2, bIdentityCards3, bIdentityCards4]
-  },
-  { title: 'Packaging', type: 'brand-identity', images: [bIdentityPackaging] },
-  { title: 'Backdrops & Banners', type: 'brand-identity', images: [bIdentityBackdrops] },
-  {
-    title: 'Others',
-    type: 'brand-identity',
-    images: [bIdentityOthers1, bIdentityOthers2, bIdentityOthers3]
-  },
-  // Apparel
-  {
-    title: 'Apparel',
-    type: 'apparel',
-    images: [bApparel1, bApparel2, bApparel3, bApparel4]
-  }
-]
 
 function projectCard(project, index) {
   return `
@@ -249,22 +131,49 @@ function renderBrandGallery(type = 'all') {
   currentLightboxItems = filteredItems
 
   projectGrid.innerHTML = `
-    <div class="xl:col-span-3">
+    <div class="lg:col-span-2 xl:col-span-3">
       <div class="rounded-[36px] border border-white/80 glass p-5 md:p-6 mb-8">
-        <div class="flex flex-wrap gap-3">
-          ${brandTabs.map((tab, index) => `
-            <button
-              data-brand-tab="${tab.value}"
-              class="brand-tab  ${index === 0 ? 'bg-[#3082BE] text-white border-[#3082BE]' : 'glass text-slate-600 border-white/80'}  h-[48px] px-5 rounded-full border text-sm font-semibold transition hover:border-[#3082BE]/40"
-            >
-              ${tab.label}
-            </button>
-          `).join('')}
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-3">
+            ${brandTabs.map((tab, index) => `
+              <button
+                data-brand-tab="${tab.value}"
+                class="brand-tab  ${index === 0 ? 'bg-[#3082BE] text-white border-[#3082BE]' : 'glass text-slate-600 border-white/80'}  h-[48px] px-5 rounded-full border text-sm font-semibold transition hover:border-[#3082BE]/40"
+              >
+                ${tab.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${`
+            <div class="inline-flex rounded-full border border-white/80 glass p-1" role="group" aria-label="Gallery view">
+              ${[['grid', 'Grid'], ['wall', 'Wall view']].map(([value, label]) => `
+                <button
+                  type="button"
+                  data-brand-view="${value}"
+                  aria-pressed="${brandView === value}"
+                  class="brand-view h-[40px] px-4 rounded-full text-sm font-semibold transition ${brandView === value ? 'bg-[#0b1530] text-white' : 'text-slate-600 hover:text-[#3082BE]'}"
+                >
+                  ${label}
+                </button>
+              `).join('')}
+            </div>
+          `}
         </div>
       </div>
 
-      <div id="brand-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div id="brand-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 ${brandView === 'wall' ? 'hidden' : ''}">
         ${filteredItems.map((item, i) => buildBrandCard(item, i)).join('')}
+      </div>
+
+      <div id="brand-wall" class="poster-wall border border-white/80 ${brandView === 'wall' ? '' : 'hidden'}">
+        ${wallSupported ? '' : `
+          <div class="absolute inset-0 z-[3] flex items-center justify-center p-8 text-center">
+            <p class="max-w-md text-slate-600 leading-relaxed">The wall view needs 3D graphics, which this browser has switched off. In Chrome, turn on <strong>Use graphics acceleration when available</strong> in Settings, then reload this page.</p>
+          </div>
+        `}
+        ${wallSupported ? '<div class="poster-wall-hint"><span class="poster-wall-hint-dot"></span>Drag to explore · tap to open</div>' : ''}
+        <div class="poster-wall-caption" aria-hidden="true"></div>
       </div>
     </div>
   `
@@ -293,16 +202,76 @@ function renderBrandGallery(type = 'all') {
       const galleryGrid = document.querySelector('#brand-gallery-grid')
       galleryGrid.innerHTML = filtered.map((item, i) => buildBrandCard(item, i)).join('')
       attachBrandCardListeners()
+      if (brandWall) brandWall.setItems(wallItemsFrom(filtered))
     })
   })
+
+  document.querySelectorAll('.brand-view').forEach(button => {
+    button.addEventListener('click', () => setBrandView(button.dataset.brandView))
+  })
+
+  if (brandView === 'wall') mountBrandWall()
+}
+
+// Every image in the current filter becomes one card on the wall
+function wallItemsFrom(entries) {
+  const out = []
+  entries.forEach((entry, entryIndex) => {
+    entry.images.forEach((image, sub) => {
+      out.push({ image, title: entry.title, label: entry.type.replaceAll('-', ' '), entryIndex, sub })
+    })
+  })
+  return out
+}
+
+function destroyBrandWall() {
+  if (brandWall) brandWall.destroy()
+  brandWall = null
+}
+
+function mountBrandWall() {
+  const host = document.querySelector('#brand-wall')
+  if (!host || brandWall || !wallSupported) return
+  import('./poster-wall.js').then(({ createPosterWall }) => {
+    if (!host.isConnected || brandView !== 'wall' || brandWall) return
+    brandWall = createPosterWall(host, wallItemsFrom(currentLightboxItems), {
+      cardAspect: 0.8,
+      caption: host.querySelector('.poster-wall-caption'),
+      onSelect: item => {
+        openLightbox(item.entryIndex)
+        if (item.sub) {
+          currentSubIndex = item.sub
+          updateLightboxImage()
+          renderThumbnails(currentLightboxItems[currentLightboxIndex])
+        }
+      }
+    })
+  }).catch(() => setBrandView('grid'))
+}
+
+function setBrandView(view) {
+  brandView = view
+  document.querySelectorAll('.brand-view').forEach(btn => {
+    const on = btn.dataset.brandView === view
+    btn.setAttribute('aria-pressed', String(on))
+    btn.classList.toggle('bg-[#0b1530]', on)
+    btn.classList.toggle('text-white', on)
+    btn.classList.toggle('text-slate-600', !on)
+    btn.classList.toggle('hover:text-[#3082BE]', !on)
+  })
+  document.querySelector('#brand-gallery-grid')?.classList.toggle('hidden', view === 'wall')
+  document.querySelector('#brand-wall')?.classList.toggle('hidden', view !== 'wall')
+  if (view === 'wall') mountBrandWall()
+  else destroyBrandWall()
 }
 
 function renderProjects(tab = 'featured') {
+  destroyBrandWall()
   if (tab === 'brand') {
     renderBrandGallery()
     const caseStudies = projectsFor('brand')
     if (caseStudies.length) {
-      projectGrid.insertAdjacentHTML('afterbegin', caseStudies.map((project, index) => projectCard(project, index)).join(''))
+      projectGrid.insertAdjacentHTML('beforeend', caseStudies.map((project, index) => projectCard(project, index)).join(''))
     }
     return
   }
@@ -523,7 +492,17 @@ document.querySelector('#app').innerHTML = `
 const projectGrid = document.querySelector('#project-grid')
 const tabButtons = document.querySelectorAll('.work-tab')
 
-renderProjects(tabs[0].value)
+const startTab = window.location.hash === '#brand' && tabs.some(t => t.value === 'brand') ? 'brand' : tabs[0].value
+if (startTab === 'brand') brandView = wallSupported ? 'wall' : 'grid'
+renderProjects(startTab)
+if (startTab !== tabs[0].value) {
+  tabButtons.forEach(tab => {
+    const on = tab.dataset.tab === startTab
+    tab.classList.toggle('bg-[#3082BE]', on); tab.classList.toggle('text-white', on); tab.classList.toggle('border-[#3082BE]', on)
+    tab.classList.toggle('glass', !on); tab.classList.toggle('text-slate-600', !on); tab.classList.toggle('border-white/80', !on)
+  })
+  requestAnimationFrame(() => document.querySelector('#project-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+}
 
 tabButtons.forEach(button => {
   button.addEventListener('click', () => {
@@ -586,7 +565,7 @@ lightboxEl.innerHTML = `
     </button>
 
     <div class="relative max-w-4xl w-full flex flex-col items-center gap-4">
-      <img id="lightbox-img" src="" alt="" class="max-h-[68vh] max-w-full rounded-[20px] object-contain shadow-2xl transition-opacity duration-200" />
+      <img loading="lazy" decoding="async" id="lightbox-img" src="" alt="" class="max-h-[68vh] max-w-full rounded-[20px] object-contain shadow-2xl transition-opacity duration-200" />
 
       <div class="flex flex-col items-center gap-1">
         <p id="lightbox-type" class="text-[11px] uppercase tracking-[0.22em] text-[#3082BE]"></p>
@@ -623,7 +602,7 @@ function renderThumbnails(item) {
       data-sub="${i}"
       aria-label="View image ${i + 1}"
     >
-      <img src="${img}" alt="" class="w-full h-full object-cover" />
+      <img loading="lazy" decoding="async" src="${img}" alt="" class="w-full h-full object-cover" />
     </button>
   `).join('')
 
@@ -668,6 +647,7 @@ function closeLightbox() {
   backdrop.classList.add('opacity-0', 'pointer-events-none')
   backdrop.classList.remove('opacity-100')
   document.body.style.overflow = ''
+  if (brandWall) brandWall.reset()
 }
 
 btnClose.addEventListener('click', closeLightbox)

@@ -7,7 +7,6 @@ import homeAndAbroadCover from './assets/home-and-abroad-cover.webp'
 import resourceTrackrCover from './assets/resource-trackr-cover.webp'
 import sydaarLmsCover from './assets/sydaar-lms-cover.webp'
 import mundayneCover from './assets/mundayne-cover.webp'
-import nuellizCover from './assets/nuelliz-launch-tracker-cover.webp'
 import nuellizPlatformCover from './assets/nuelliz-platform-cover.webp'
 import gojuDesignCover from './assets/goju-design-cover.webp'
 import sabaliCover from './assets/sabali-limited-cover.webp'
@@ -17,11 +16,22 @@ import hemoTrackrCover from './assets/hemotrackr-cover.webp'
 import nepalCover from './assets/nepal-dashboard-cover.webp'
 import paytrackCover from './assets/paytrack-sme-cover.webp'
 import pathfinderCover from './assets/pathfinder-ai-cover.webp'
-import babylonCover from './assets/babylon-purse-cover.webp'
 import gmptCover from './assets/gmpt-cover.webp'
 import as5Cover from './assets/as5-group-cover.webp'
 import skillsCover from './assets/claude-skills-cover.webp'
 import jonzeeCover from './assets/jonzee-world-cover.webp'
+// n8n AI automation demos
+import n8nMeetingNotesToTasksCover from './assets/n8n-meeting-notes-to-tasks-cover.webp'
+import n8nLeadQualifierCover from './assets/n8n-lead-qualifier-cover.webp'
+import n8nDocsSupportChatbotCover from './assets/n8n-docs-support-chatbot-cover.webp'
+import n8nContentRepurposerCover from './assets/n8n-content-repurposer-cover.webp'
+import n8nInvoiceReaderCover from './assets/n8n-invoice-reader-cover.webp'
+import n8nInboxSorterCover from './assets/n8n-inbox-sorter-cover.webp'
+import n8nUpworkJobFinderCover from './assets/n8n-upwork-job-finder-cover.webp'
+import n8nWhatsappOrderAssistantCover from './assets/n8n-whatsapp-order-assistant-cover.webp'
+import n8nBrandContentStudioCover from './assets/n8n-brand-content-studio-cover.webp'
+import n8nImageTo3DCover from './assets/n8n-image-to-3d-cover.webp'
+import n8nAiAdStudioCover from './assets/n8n-ai-ad-studio-cover.webp'
 
 export const workTabs = [
   { label: 'Featured', value: 'featured' },
@@ -128,14 +138,6 @@ export const projects = [
     image: resourceTrackrCover
   },
   {
-    title: 'Babylon Purse',
-    tags: ['code'],
-    label: 'Personal Finance / Next.js + Supabase',
-    desc: 'An income and expense ledger built on the money rules of The Richest Man in Babylon: save first, clear debt, control spending.',
-    href: '/work-babylon-purse.html',
-    image: babylonCover
-  },
-  {
     title: 'GM-PT',
     tags: ['code'],
     label: 'Mobile App / React Native',
@@ -152,6 +154,94 @@ export const projects = [
     image: as5Cover
   },
   {
+    title: "Meeting Notes to Tasks",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Paste meeting notes and AI pulls out every action item with an owner, due date and priority, then saves them to a task table.",
+    href: '/work-n8n-meeting-notes-to-tasks.html',
+    image: n8nMeetingNotesToTasksCover
+  },
+  {
+    title: "AI Lead Qualifier",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "A lead form that scores every enquiry from 0 to 100, labels it hot, warm or cold, and suggests the next step before anyone replies.",
+    href: '/work-n8n-lead-qualifier.html',
+    image: n8nLeadQualifierCover
+  },
+  {
+    title: "Docs Support Chatbot",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "A website chat assistant that answers only from the business's own documents and hands off to a person when the answer isn't there.",
+    href: '/work-n8n-docs-support-chatbot.html',
+    image: n8nDocsSupportChatbotCover
+  },
+  {
+    title: "Content Repurposer",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Turns one blog post or video script into a LinkedIn post, an X thread, an Instagram caption and a WhatsApp broadcast in one go.",
+    href: '/work-n8n-content-repurposer.html',
+    image: n8nContentRepurposerCover
+  },
+  {
+    title: "AI Invoice Reader",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Upload a PDF invoice and AI reads the vendor, number, dates, line items and totals, checks the maths, and saves it as a row.",
+    href: '/work-n8n-invoice-reader.html',
+    image: n8nInvoiceReaderCover
+  },
+  {
+    title: "AI Inbox Sorter",
+    tags: ['ai'],
+    label: "AI Automation / n8n + Gmail",
+    desc: "Every 15 minutes it reads new Gmail messages and labels each one by what it is: job leads, money, notifications and more. It never deletes or sends.",
+    href: '/work-n8n-inbox-sorter.html',
+    image: n8nInboxSorterCover
+  },
+  {
+    title: "Upwork Job Scorer",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Paste an Upwork job post and AI scores how well it fits my skills, lists red flags, and writes a first line for the proposal.",
+    href: '/work-n8n-upwork-job-finder.html',
+    image: n8nUpworkJobFinderCover
+  },
+  {
+    title: "WhatsApp Order Assistant",
+    tags: ['ai'],
+    label: "AI Automation / n8n + WhatsApp",
+    desc: "A WhatsApp assistant for a small food business that shows the menu, takes the order, adds the delivery fee, asks for a YES, and saves the confirmed order.",
+    href: '/work-n8n-whatsapp-order-assistant.html',
+    image: n8nWhatsappOrderAssistantCover
+  },
+  {
+    title: "Brand Content Studio",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Give it a brand brief and it plans a week of posts in the brand's voice and draws a branded post card for each one, at no cost.",
+    href: '/work-n8n-brand-content-studio.html',
+    image: n8nBrandContentStudioCover
+  },
+  {
+    title: "Image to 3D Model",
+    tags: ['ai'],
+    label: "AI Automation / n8n + Meshy",
+    desc: "Upload a logo or product image and the workflow sends it to Meshy's AI, waits for the 3D model, and returns download links.",
+    href: '/work-n8n-image-to-3d.html',
+    image: n8nImageTo3DCover
+  },
+  {
+    title: "AI Ad Studio",
+    tags: ['ai'],
+    label: "AI Automation / n8n",
+    desc: "Give it a product brief and it writes the ad concept, script and caption, makes the ad image for free, and writes the prompt for a 5-second video.",
+    href: '/work-n8n-ai-ad-studio.html',
+    image: n8nAiAdStudioCover
+  },
+  {
     title: 'Custom Claude Skills',
     tags: ['ai'],
     label: 'AI Tooling',
@@ -166,14 +256,6 @@ export const projects = [
     desc: 'A mobile app designed and built to help users manage habits, tasks, routines and daily progress.',
     href: '/work-mundayne.html',
     image: mundayneCover
-  },
-  {
-    title: 'Nuelliz Launch Tracker',
-    tags: ['code'],
-    label: 'Dashboard / React + Vite',
-    desc: 'A React and Vite dashboard designed and developed to track launch tasks, progress and execution planning.',
-    href: '/work-nuelliz.html',
-    image: nuellizCover
   },
   {
     title: 'Sabali Limited',

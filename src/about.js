@@ -1,5 +1,6 @@
 import './style.css'
 import './cursor.js'
+import './motion.js'
 import portraitImg from './assets/portrait.webp'
 import logoImg from './assets/logo.png'
 import { arrow } from './icons.js'
@@ -163,7 +164,7 @@ document.querySelector('#app').innerHTML = `
               <div class="relative">
                 <div class="rounded-[36px] border border-white/80 glass backdrop-blur-xl p-4">
                   <div class="aspect-[4/5] rounded-[28px] overflow-hidden bg-[#e8edf7]">
-                    <img src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover" />
+                    <img fetchpriority="high" decoding="async" src="${portraitImg}" alt="Portrait of Ayo Gegeoju" class="h-full w-full object-cover" />
                   </div>
 
                   <div class="pt-5 px-2 pb-1">
