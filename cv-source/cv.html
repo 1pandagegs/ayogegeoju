@@ -3,6 +3,8 @@
   Source for public/Ayo-Gegeoju-CV.pdf. Not part of the site build.
   To regenerate the PDF after editing, from the repo root:
     node cv-source/build.cjs
+  or, without Playwright (needs WeasyPrint and the Inter font):
+    python3 -m weasyprint cv-source/cv.html public/Ayo-Gegeoju-CV.pdf
 -->
 <html lang="en">
 <head>
@@ -38,6 +40,7 @@
   .pub { break-inside: avoid; }
   .pub b { color: #0b1530; font-weight: 600; }
   .pub .doi { color: #3082BE; }
+  a.cs { color: #3082BE; }
 </style>
 </head>
 <body>
@@ -57,17 +60,36 @@
 </header>
 
 <h2>Profile</h2>
-<p>Product designer with 5+ years of experience designing government, public-health and SaaS platforms, from a national immunization dashboard for the Government of Nepal to a NIDCOM-backed property platform for Nigerians in the diaspora. I also build what I design: web apps, mobile apps and AI tools in React, Next.js, React Native and Supabase. I do my best work on complex systems, where clear structure helps people make better decisions, and I am comfortable leading in cross-functional agile teams or working independently.</p>
+<p>Product designer with 5+ years of experience designing government, public-health and SaaS platforms, from a national immunization dashboard for the Government of Nepal to a NIDCOM-backed property platform for Nigerians in the diaspora. I also build what I design: web apps, mobile apps and AI tools in React, Next.js, React Native and Supabase, and I build and self-host AI automations in n8n. I do my best work on complex systems, where clear structure helps people make better decisions, and I am comfortable leading in cross-functional agile teams or working independently.</p>
 
 <h2>Skills</h2>
 <dl class="skills">
   <dt>Design</dt><dd>Figma (expert), design systems, wireframing, prototyping, user journeys, user research, design thinking, WCAG accessibility, Adobe Creative Suite</dd>
   <dt>Build</dt><dd>HTML, CSS, JavaScript, React, Next.js, React Native, Supabase, Vercel, Git and GitHub, design-to-code handoff</dd>
   <dt>AI</dt><dd>AI product design, grounded AI agents, prompt engineering for UX, custom Claude skills</dd>
+  <dt>Automation</dt><dd>n8n (self-hosted with Docker), Groq LLM API, Gmail, WhatsApp Cloud API, Instagram Graph API, LinkedIn API, Meshy 3D API, webhooks</dd>
   <dt>Product</dt><dd>Product strategy, trust-centred design, lean UX, agile, market research, stakeholder management, team leadership</dd>
 </dl>
 
 <h2>Experience</h2>
+
+<div class="job">
+  <div class="job-head"><p class="job-title">Creative Designer &amp; Team Lead <span class="org">· Goju Design Solutions Ltd</span></p><p class="date">Jan 2026 – Present</p></div>
+  <ul>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-as5-group.html">AS5 Group</a></b> (as5group.com): built the hand-coded website for an Abuja real estate and construction company, and design its Instagram content.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-sabali.html">Sabali Limited</a></b> (sabalilimited.com): rebuilt an agro-commodities website from a no-code tool into hand-written HTML, CSS and JavaScript.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-amfh.html">A Message For Her</a></b>: designed and built the podcast’s website (launching soon) and run its channels.</li>
+    <li><b>AI automations</b>: added automation as a studio service on gojudesign.com, with 11 n8n workflows as case studies and the studio’s own Instagram and LinkedIn auto-posting.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><p class="job-title">Product Designer <span class="org">· Nuelliz Support</span></p><p class="date">Jun 2026 – Present</p></div>
+  <ul>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-nuelliz-platform.html">Nuelliz Platform</a></b>: sole designer of the MVP for a verified domestic-staffing pilot in Abuja: ops console, family mobile app, low-data worker intake and an offline app for home visits.</li>
+    <li>Wrote the product brief from the founder’s business plan and built a design system across 4 surfaces and 40+ screens.</li>
+  </ul>
+</div>
 
 <div class="job">
   <div class="job-head"><p class="job-title">Product Designer <span class="org">· Brik CRM</span></p><p class="date">Jul 2026 – Oct 2026</p></div>
@@ -78,23 +100,14 @@
 </div>
 
 <div class="job">
-  <div class="job-head"><p class="job-title">Fractional COO <span class="org">· Goju Design Solutions Ltd</span></p><p class="date">Jan 2026 – Present</p></div>
-  <ul>
-    <li>Built the company’s operating context: an SOP repository and core values combined into one source of truth.</li>
-    <li>Set up operational systems that automate project tracking, resource allocation and cross-functional communication.</li>
-    <li>Defined brand and financial guardrails that keep project quality consistent and work profitable.</li>
-  </ul>
-</div>
-
-<div class="job">
   <div class="job-head"><p class="job-title">Lead Product Designer <span class="org">· Sydani Group</span></p><p class="date">Oct 2024 – Apr 2026</p></div>
   <ul>
-    <li><b>Home and Abroad</b> (homeandabroad.ng): led UI/UX design through the November 2025 launch of a cross-border real estate platform for NIDCOM and the Federal Government of Nigeria, then managed post-launch design updates and growth.</li>
-    <li><b>Coverage Trackr</b> (coveragetrackr.com): designed and scaled a micro-planning tool for Nigeria, then a localised version for Sierra Leone (sl.coveragetrackr.com).</li>
-    <li><b>Nepal Immunization Dashboard</b>: designed an accountability framework dashboard tracking governance, finance and programme indicators for the Government of Nepal.</li>
-    <li><b>Hemo Trackr</b>: standardised and completed the interface for a blood inventory system linking blood banks, donors and health facilities.</li>
-    <li><b>SYDAAR LMS</b> (sydaar.com): designed a gamified learning platform for NICRAT staff training, with courses, quizzes, badges and leaderboards, and a white-label version for Amref.</li>
-    <li><b>Manorr</b> (themanorr.com) and <b>SwiftEntry</b> (theswiftentry.com): improved user flows for estate management and corporate visitor management systems.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-home-and-abroad.html">Home and Abroad</a></b> (homeandabroad.ng): led UI/UX design through the November 2025 launch of a cross-border real estate platform for NIDCOM and the Federal Government of Nigeria, then managed post-launch design updates and growth.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-coverage-trackr.html">Coverage Trackr</a></b> (coveragetrackr.com): designed and scaled a micro-planning tool for Nigeria, then a localised version for Sierra Leone (sl.coveragetrackr.com).</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-nepal-dashboard.html">Nepal Immunization Dashboard</a></b>: designed an accountability framework dashboard tracking governance, finance and programme indicators for the Government of Nepal.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-hemo-trackr.html">Hemo Trackr</a></b>: standardised and completed the interface for a blood inventory system linking blood banks, donors and health facilities.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-sydaar-lms.html">SYDAAR LMS</a></b> (sydaar.com): designed a gamified learning platform for NICRAT staff training, with courses, quizzes, badges and leaderboards, and a white-label version for Amref.</li>
+    <li><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-manorr.html">Manorr</a></b> (themanorr.com) and <b><a class="cs" href="https://www.ayogegeoju.com.ng/work-swiftentry.html">SwiftEntry</a></b> (theswiftentry.com): improved user flows for estate management and corporate visitor management systems.</li>
     <li>Produced logos, social media assets and large-format print materials across the portfolio.</li>
   </ul>
 </div>
@@ -110,12 +123,10 @@
 
 <h2>Selected projects: designed and built</h2>
 <div class="projects">
-  <div class="project"><p><b>Pathfinder AI</b> <span class="meta">· AI product</span></p><p>A career intelligence tool that finds international roles, checks visa and remote eligibility with evidence, and drafts tailored CVs with grounded AI agents.</p></div>
-  <div class="project"><p><b>PayTrack SME</b> <span class="meta">· Published research</span></p><p>A payment management system for two Abuja SMEs, AS5 Group and Sabali Limited: payment requests, reconciliation and reports, built with JavaScript and Supabase.</p></div>
-  <div class="project"><p><b>Babylon Purse</b> <span class="meta">· Next.js 15, Supabase</span></p><p>An income and expense ledger built on the money rules of <i>The Richest Man in Babylon</i>: save first, clear debt, control spending.</p></div>
-  <div class="project"><p><b>GM-PT</b> <span class="meta">· React Native</span></p><p>An offline-first project tracker for iOS and Android built around one rule: finish what you are working on before starting something new.</p></div>
-  <div class="project"><p><b>AS5 Group</b> <span class="meta">· as5group.com</span></p><p>The production website for an Abuja real estate development and construction company, hand-coded with no framework.</p></div>
-  <div class="project"><p><b>Custom Claude Skills</b> <span class="meta">· AI tooling</span></p><p>Skills that teach Claude to watch videos, build Blender scenes and turn tutorials into a reusable skill library.</p></div>
+  <div class="project"><p><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-pathfinder-ai.html">Pathfinder AI</a></b> <span class="meta">· AI product</span></p><p>A career intelligence tool that finds international roles, checks visa and remote eligibility with evidence, and drafts tailored CVs with grounded AI agents.</p></div>
+  <div class="project"><p><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-paytrack-sme.html">PayTrack SME</a></b> <span class="meta">· Published research</span></p><p>A payment management system for two Abuja SMEs, AS5 Group and Sabali Limited: payment requests, reconciliation and reports, built with JavaScript and Supabase.</p></div>
+  <div class="project"><p><b><a class="cs" href="https://www.ayogegeoju.com.ng/work.html">AI Automations</a></b> <span class="meta">· n8n, 11 workflows</span></p><p>Eleven working workflows, each shown after a successful test run, including lead scoring, inbox sorting, invoice reading, a WhatsApp order assistant and an AI ad studio.</p></div>
+  <div class="project"><p><b><a class="cs" href="https://www.ayogegeoju.com.ng/work-gmpt.html">GM-PT</a></b> <span class="meta">· React Native</span></p><p>An offline-first project tracker for iOS and Android built around one rule: finish what you are working on before starting something new.</p></div>
 </div>
 
 <h2>Publication</h2>
